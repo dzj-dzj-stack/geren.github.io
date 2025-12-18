@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<!-- saved from url=(0028)http://127.0.0.1:5500/1.html -->
+<html lang="zh-CN" data-theme="dark"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人简历 - 张天雨</title>
+    <style>
+        /* 全局样式重置与基础设置 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            /* 主题色变量 */
+            --primary-color: #4169e1;
+            --secondary-color: #7b68ee;
+            --light-color: #f5f7fa;
+            --white-color: #fff;
+            --gray-color: #555;
+            --light-gray: #eee;
+            --border-color: #f0f5ff;
+            --shadow-color: rgba(0, 0, 0, 0.05);
+            --accent-color: #e6f7ff;
+            /* 情感板块主题色 */
+            --emotion-color: #ff69b4;
+            /* 游戏板块主题色 */
+            --game-color: #ff8c00;
+        }
+
+        /* 暗黑模式变量 */
+        [data-theme="dark"] {
+            --primary-color: #7b93ff;
+            --secondary-color: #9370db;
+            --light-color: #1a1a2e;
+            --white-color: #24243e;
+            --gray-color: #dcdcdc;
+            --light-gray: #333;
+            --border-color: #3a3a5c;
+            --shadow-color: rgba(0, 0, 0, 0.2);
+            --accent-color: #2a2a46;
+            --emotion-color: #ff87b8;
+            --game-color: #ffaa33;
+        }
+
+        body {
+            font-family: "微软雅黑", "黑体", Arial, sans-serif;
+            line-height: 1.8;
+            color: var(--gray-color);
+            background-color: var(--light-color);
+            padding: 0 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            /* 平滑滚动 */
+            scroll-behavior: smooth;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        /* ========== 总体标题样式 ========== */
+        .main-title {
+            text-align: center;
+            margin: 50px 0 20px;
+            padding: 30px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: 16px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .main-title h1 {
+            color: #fff;
+            font-size: 48px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .main-title p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 18px;
+            margin-top: 10px;
+            position: relative;
+            z-index: 2;
+            text-indent: 0;
+        }
+
+        .main-title::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            z-index: 1;
+        }
+        /* ========== 标题样式结束 ========== */
+
+        /* 加载动画 */
+        .loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--light-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease;
+        }
+
+        .loader-spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid var(--border-color);
+            border-top: 5px solid var(--primary-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* 导航栏样式 */
+        .nav {
+            background-color: var(--white-color);
+            border-radius: 12px;
+            box-shadow: 0 4px 15px var(--shadow-color);
+            padding: 20px 0;
+            margin: 40px 0;
+            display: flex;
+            justify-content: space-evenly;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 999;
+            transition: all 0.3s ease;
+        }
+
+        .nav:hover {
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav a {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+            color: #fff;
+            text-align: center;
+            padding: 15px 0;
+            text-decoration: none;
+            width: 16%; /* 调整宽度适配6个导航项 */
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav a::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .nav a:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .nav a:hover::after {
+            left: 100%;
+        }
+
+        /* 主题切换按钮 */
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: var(--white-color);
+            box-shadow: 0 2px 10px var(--shadow-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            z-index: 998;
+            transition: all 0.3s ease;
+        }
+
+        .theme-toggle:hover {
+            transform: scale(1.1);
+        }
+
+        .theme-toggle i {
+            font-size: 20px;
+            color: var(--primary-color);
+        }
+
+        /* 媒体播放区域 */
+        .media-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin: 40px 0;
+            justify-content: center;
+            padding: 30px;
+            background-color: var(--white-color);
+            border-radius: 12px;
+            box-shadow: 0 3px 10px var(--shadow-color);
+            transition: all 0.3s ease;
+        }
+
+        .media-container:hover {
+            box-shadow: 0 5px 15px var(--shadow-color);
+        }
+
+        audio, video {
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        video:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        /* 内容区块通用样式 */
+        .section {
+            background-color: var(--white-color);
+            border-radius: 12px;
+            padding: 40px;
+            margin: 30px 0;
+            box-shadow: 0 5px 20px var(--shadow-color);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .section::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+        }
+
+        /* 情感经历区块特殊样式 */
+        .section.emotion {
+            --section-before-bg: linear-gradient(90deg, var(--emotion-color), var(--secondary-color));
+            --h3-color: var(--emotion-color);
+            --info-card-border: var(--emotion-color);
+        }
+
+        /* 游戏经历区块特殊样式 */
+        .section.game {
+            --section-before-bg: linear-gradient(90deg, var(--game-color), var(--secondary-color));
+            --h3-color: var(--game-color);
+            --info-card-border: var(--game-color);
+        }
+
+        /* 统一处理特殊区块的伪元素和文字颜色 */
+        .section.emotion::before,
+        .section.game::before {
+            background: var(--section-before-bg);
+        }
+
+        .section.emotion h3,
+        .section.game h3 {
+            color: var(--h3-color);
+        }
+
+        .section.emotion h3::after,
+        .section.game h3::after {
+            background: var(--section-before-bg);
+        }
+
+        .section.emotion .info-card,
+        .section.game .info-card {
+            border-left-color: var(--info-card-border);
+        }
+
+        .section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px var(--shadow-color);
+        }
+
+        /* 标题通用样式 */
+        h3 {
+            color: var(--primary-color);
+            font-size: 26px;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+            position: relative;
+            font-weight: 600;
+        }
+
+        h3::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -2px;
+            width: 100px;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+        }
+
+        /* 图片区域通用样式 */
+        .img-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+            margin: 30px 0;
+            justify-content: flex-start;
+        }
+
+        .img-group img {
+            border: 2px solid var(--border-color);
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            object-fit: cover;
+            /* 图片加载过渡 */
+            opacity: 0.9;
+        }
+
+        .img-group img:hover {
+            transform: scale(1.03);
+            box-shadow: 0 6px 15px var(--shadow-color);
+            opacity: 1;
+        }
+
+        /* 段落通用样式 */
+        p {
+            margin-bottom: 20px;
+            text-indent: 2em;
+            font-size: 16px;
+            color: var(--gray-color);
+            transition: color 0.3s ease;
+        }
+
+        /* 链接通用样式 */
+        a {
+            color: var(--primary-color);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        a::after {
+            content: "";
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--secondary-color);
+            transition: width 0.3s ease;
+        }
+
+        a:hover {
+            color: var(--secondary-color);
+        }
+
+        a:hover::after {
+            width: 100%;
+        }
+
+        /* 滚动字幕通用样式 */
+        .marquee-box {
+            background-color: var(--accent-color);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 30px 0;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+
+        .marquee-box:hover {
+            box-shadow: 0 3px 10px var(--shadow-color);
+        }
+
+        marquee {
+            height: 280px;
+            scrollamount: 6;
+            scrolldelay: 120;
+        }
+
+        /* 功能按钮通用样式 */
+        .func-link {
+            display: inline-block;
+            background-color: var(--border-color);
+            color: var(--primary-color);
+            padding: 8px 16px;
+            border-radius: 6px;
+            margin: 10px 0;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+        }
+
+        .func-link:hover {
+            background-color: var(--accent-color);
+            text-decoration: none;
+            border-color: var(--primary-color);
+            transform: translateY(-2px);
+        }
+
+        /* 补充信息卡片 */
+        .info-card {
+            background-color: var(--accent-color);
+            border-left: 4px solid var(--primary-color);
+            padding: 15px 20px;
+            border-radius: 0 8px 8px 0;
+            margin: 25px 0;
+            color: var(--gray-color);
+            font-size: 15px;
+            line-height: 1.7;
+            transition: all 0.3s ease;
+        }
+
+        .info-card:hover {
+            box-shadow: 0 3px 10px var(--shadow-color);
+            transform: translateX(5px);
+        }
+
+        /* 返回顶部按钮 */
+        .back-to-top {
+            display: block;
+            text-align: center;
+            width: 200px;
+            margin: 40px auto;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: #fff;
+            padding: 12px 24px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .back-to-top::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            text-decoration: none;
+        }
+
+        .back-to-top:hover::after {
+            left: 100%;
+        }
+
+        /* 内容区块底部装饰 */
+        .section-footer {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px dashed var(--light-gray);
+            color: #999;
+            font-size: 14px;
+            text-align: right;
+        }
+
+        /* 响应式适配 */
+        @media (max-width: 768px) {
+            .main-title h1 {
+                font-size: 36px;
+            }
+            .main-title p {
+                font-size: 16px;
+            }
+            .nav {
+                flex-direction: column;
+                gap: 15px;
+                padding: 20px;
+            }
+
+            .nav a {
+                width: 90%;
+            }
+
+            .img-group {
+                justify-content: center;
+            }
+
+            .media-container {
+                flex-direction: column;
+                align-items: center;
+                padding: 20px;
+            }
+
+            video {
+                width: 100%;
+                height: auto;
+            }
+
+            .section {
+                padding: 25px;
+            }
+
+            h3 {
+                font-size: 22px;
+            }
+
+            p {
+                font-size: 15px;
+            }
+
+            .info-card {
+                padding: 12px 15px;
+                font-size: 14px;
+            }
+
+            .theme-toggle {
+                width: 40px;
+                height: 40px;
+            }
+
+            marquee {
+                height: 220px;
+                scrollamount: 4;
+            }
+        }
+
+        /* 移动端优化 */
+        @media (max-width: 480px) {
+            .main-title {
+                padding: 20px 15px;
+                margin: 30px 0 10px;
+            }
+            .main-title h1 {
+                font-size: 28px;
+            }
+            .img-group img {
+                width: 100%;
+                height: auto;
+            }
+
+            .section {
+                padding: 20px 15px;
+            }
+
+            .marquee-box {
+                padding: 15px;
+            }
+        }
+    </style>
+    <!-- 引入图标库 -->
+    <link rel="stylesheet" href="./个人简介_files/all.min.css">
+</head>
+<body>
+    <!-- 加载动画 -->
+    <div class="loader" id="loader" style="opacity: 0; display: none;">
+        <div class="loader-spinner"></div>
+    </div>
+
+    <!-- 主题切换按钮 -->
+    <div class="theme-toggle" id="themeToggle">
+        <i class="fas fa-sun" id="themeIcon"></i>
+    </div>
+
+    <!-- ========== 总体标题区域 ========== -->
+    <div class="main-title">
+        <h1>屌丝张天雨</h1>
+        <p>一个有趣又靠谱的大数据专业班长</p>
+    </div>
+    <!-- ========== 标题区域结束 ========== -->
+
+    <!-- 导航栏 -->
+    <div class="nav">
+        <a href="http://127.0.0.1:5500/1.html#%E4%B8%AA%E4%BA%BA%E7%AE%80%E4%BB%8B">个人简介</a>
+        <a href="http://127.0.0.1:5500/1.html#%E5%8F%97%E6%95%99%E8%82%B2%E7%BB%8F%E5%8E%86">受教育经历</a>
+        <a href="http://127.0.0.1:5500/1.html#%E8%8E%B7%E5%A5%96%E7%BB%8F%E5%8E%86">获奖经历</a>
+        <a href="http://127.0.0.1:5500/1.html#%E5%AE%9E%E4%B9%A0%E7%BB%8F%E5%8E%86">实习经历</a>
+        <a href="http://127.0.0.1:5500/1.html#%E6%83%85%E6%84%9F%E7%BB%8F%E5%8E%86">情感经历</a>
+        <a href="http://127.0.0.1:5500/1.html#%E6%B8%B8%E6%88%8F%E7%BB%8F%E5%8E%86">游戏经历</a>
+    </div>
+
+    <!-- 媒体播放区域：新增4.mp4视频 -->
+    <div class="media-container">
+        <video src="张天雨打太极.mp4" controls="" width="400px" height="300px" autoplay="" loop="" muted="" poster="1.jpg">
+            您的浏览器不支持视频播放，请更新浏览器~
+        </video>
+        <video src="4.mp4" controls="" width="400px" height="300px" poster="2.jpg">
+            您的浏览器不支持视频播放，请更新浏览器~
+        </video>
+    </div>
+
+    <!-- 个人简介区块 -->
+    <div class="section" id="个人简介">
+        <h3>个人简介</h3>
+        <div class="img-group">
+            <img src="./个人简介_files/1.jpg" title="生活照" alt="个人照片" width="200px" height="300px" usemap="#imgMap">
+            <img src="./个人简介_files/2.jpg" title="生活照" alt="个人照片" width="200px" height="300px" usemap="#imgMap">
+            <img src="./个人简介_files/3.jpg" title="台球照" alt="台球照片" width="200px" height="300px" usemap="#imgMap">
+        </div>
+
+        <!-- 图片映射 -->
+        <map name="imgMap">
+            <area shape="circle" coords="150,50,50" href="http://www.moe.gov.cn/index.html" target="_blank" alt="教育部链接">
+            <area shape="circle" coords="10,50,10" href="https://www.tsinghua.edu.cn/" target="_blank" alt="清华大学链接">
+        </map>
+
+        <p>张天雨，男，2006年1月出生，现担任大连海洋大学大数据24-2班班长。身为班级的核心管理者，我既能将班级日常事务、活动组织、师生沟通等工作打理得井井有条，又怀揣着对台球的满腔热爱，球桌前的专注与生活中的活泼形成了鲜明的反差。性格中带着几分风趣的反差萌，却凭借着强烈的责任心和独特的个人魅力，成为老师眼中的得力助手、同学心中的有趣伙伴。</p>
+        <p>在日常学习和生活中，我始终保持着积极向上的态度，不仅学业成绩稳居班级中上游，还主动承担起帮助同学的责任。无论是讲解难题还是调解同学间的小矛盾，我都能应对自如，也因此收获了全班同学的信任和喜爱。</p>
+        <a href="https://www.tsinghua.edu.cn/" target="_blank" class="func-link">我的母校</a>
+
+        <!-- 补充信息卡片 -->
+        <div class="info-card">
+            核心特质：责任心强、组织能力突出、性格风趣幽默、台球技艺精湛、太极功底扎实；<br>
+            兴趣爱好：台球（主攻中式八球）、篮球、看动漫、打太极、玩游戏（瓦罗兰特、CSGO、王者荣耀）；<br>
+            个人信条：既要把班长的职责扛好，也要把热爱的事情做精！
+        </div>
+
+        <!-- 滚动字幕 -->
+        <div class="marquee-box">
+            <marquee width="100%" height="280px" bgcolor="transparent" direction="up" behavior="alternate" scrollamount="6" scrolldelay="120" loop="infinite" onmouseover="this.stop()" onmouseout="this.start()">
+                <p>这是一位看起来比较年轻的东亚男性，穿搭风格简约休闲：头戴一顶黑色带白色“NY”标志的棒球帽，穿着纯黑色的上衣。背景是室内公共场所的环境，整体给人一种日常、轻松的感觉。</p>
+                <p>这个叫 “小帅” 的男生正专注地打台球呢～他穿着浅灰色的休闲上衣，身体压低、手肘架稳，握着球杆瞄准桌上的球，姿势看着还挺专业，眼神也挺集中，应该是在认真琢磨这一杆怎么打～</p>
+                <p>小帅这姿态往台球桌前一扎，直接拿捏了松弛又专注的帅感 —— 浅灰上衣衬得肩线利落，俯身时小臂线条干净又有劲儿，握杆的手指骨节分明，眼神锁着球的那刻，连球台的绿光都像给他打了层氛围感滤镜，这专注的劲儿，说句 “球桌氛围感帅哥” 不过分吧～</p>
+                <p>作为班长，我张天雨往讲台前一站，班里纪律直接稳如泰山。安排任务、调解矛盾样样拿手，老师夸我得力，同学服我靠谱。偶尔眯着眼冲人坏笑，那点小俏皮的劲儿，反倒成了我的专属魅力，谁让我这么招人稀罕呢！</p>
+                <p>除了台球，我还痴迷打太极，一招一式都有模有样，柔中带刚的动作里藏着不一样的帅气，打完太极再去打台球，刚柔并济的快乐谁懂啊！</p>
+            </marquee>
+        </div>
+
+        <div class="section-footer">
+            个人简介 | 性格鲜明，能力突出
+        </div>
+    </div>
+
+    <!-- 受教育经历区块 -->
+    <div class="section" id="受教育经历">
+        <h3>受教育经历</h3>
+        <div class="img-group">
+            <img src="./个人简介_files/1.jpg" title="校园生活照" alt="校园照片" width="200px" height="300px" usemap="#eduMap">
+            <img src="./个人简介_files/2.jpg" title="班级管理照" alt="班级管理照片" width="200px" height="300px" usemap="#eduMap">
+        </div>
+
+        <!-- 图片映射 -->
+        <map name="eduMap">
+            <area shape="circle" coords="150,50,50" href="http://www.moe.gov.cn/index.html" target="_blank" alt="教育部链接">
+            <area shape="circle" coords="10,50,10" href="https://www.tsinghua.edu.cn/" target="_blank" alt="清华大学链接">
+        </map>
+
+        <p>2019年9月 - 2025年6月，就读于黑河市实验小学（当地优质基础教育院校）。在校六年，我不仅在语文、数学、英语等基础学科上打下了坚实的知识基础，更从三年级起担任班长一职，积累了四年的班级管理经验，成为了班主任的左膀右臂。</p>
+        <p>身为班长，我张天雨把值日表排得明明白白，活动组织得热热闹闹，妥妥的班级主心骨。我还创新推出了“班级积分制”，将纪律、卫生、学习表现与积分挂钩，极大地调动了同学们的积极性。偶尔偷偷瞄一眼谁在传小纸条，逮到了还故意挑眉逗他，这反差感，连我自己都觉得帅！</p>
+        <a href="https://www.tsinghua.edu.cn/" target="_blank" class="func-link">我的母校</a>
+
+        <!-- 补充信息卡片 -->
+        <div class="info-card">
+            在校成果：牵头组织班级运动会、元旦联欢会等活动8次；<br>
+            学业表现：数学学科多次获校级竞赛奖项，语文作文曾登校报；<br>
+            班级贡献：制定《班级日常行为规范》，改善班级纪律状况。
+        </div>
+
+        <!-- 滚动字幕 -->
+        <div class="marquee-box">
+            <marquee width="100%" height="280px" bgcolor="transparent" direction="up" behavior="alternate" scrollamount="6" scrolldelay="120" loop="infinite" onmouseover="this.stop()" onmouseout="this.start()">
+                <p>别羡慕我这个班长当得风生水起，毕竟我张天雨能力摆在这儿。班里大小事我一出手就搞定，老师省心，同学安心。偶尔耍点小坏，假装一本正经地调侃迟到的同学，那俏皮的样子，啧，这该死的迷人劲儿！</p>
+                <p>我张天雨当班长，那就是降维打击。组织能力、协调能力样样顶尖，把班级管得服服帖帖。闲下来的时候，总爱眯着眼观察班里的小动静，那点小有趣的小心思，藏都藏不住，谁让我天生这么有趣呢！</p>
+                <p>校园时光里，我不仅在课堂上认真学习，更在班级管理中锻炼了自己的组织能力和沟通能力，这种成长让我在面对各种事务时都能游刃有余，这大概就是天生的领导者气质吧！</p>
+                <p>课堂上的我认真听讲，课后的我化身班级“管家”，一边是努力学习的好学生，一边是爱耍点小俏皮的有趣班长，这样的双面魅力，可不是谁都有的～</p>
+            </marquee>
+        </div>
+
+        <div class="section-footer">
+            受教育经历 | 学业筑基，能力成长
+        </div>
+    </div>
+
+    <!-- 获奖经历区块 -->
+    <div class="section" id="获奖经历">
+        <h3>获奖经历</h3>
+        <div class="img-group">
+            <img src="./个人简介_files/3.jpg" title="获奖台球照" alt="获奖照片" width="200px" height="300px" usemap="#awardMap">
+            <img src="./个人简介_files/1.jpg" title="获奖荣誉照" alt="荣誉照片" width="200px" height="300px" usemap="#awardMap">
+        </div>
+
+        <!-- 图片映射 -->
+        <map name="awardMap">
+            <area shape="circle" coords="150,50,50" href="http://www.moe.gov.cn/index.html" target="_blank" alt="教育部链接">
+            <area shape="circle" coords="10,50,10" href="https://www.tsinghua.edu.cn/" target="_blank" alt="清华大学链接">
+        </map>
+
+        <p>2024年5月，荣获全国小学生创新思维大赛优秀奖，参赛作品《台球运动中的数学几何原理》将我的两大爱好——台球与数学完美结合，这份荣誉不仅是对我思维能力的肯定，更是我张天雨个人魅力的体现。作为班长，我本就自带光环，加上这奖项的加持，更是让我成为了班里最亮眼的存在。</p>
+        <p>此外，我还连续两年获得校级“优秀班干部”称号，这些荣誉都是我实力的最好证明。偶尔板着脸训人，转头就憋不住笑，那点小俏皮的反差，直接让同学又怕又爱。</p>
+        <a href="http://www.moe.gov.cn/index.html" target="_blank" class="func-link">教育部官网</a>
+
+        <!-- 补充信息卡片 -->
+        <div class="info-card">
+            获奖清单：<br>
+            2024年 全国小学生创新思维大赛优秀奖<br>
+            2023-2024年 校级“优秀班干部”（两次）<br>
+            2023年 校运会趣味竞赛冠军<br>
+            2022年 校级数学思维竞赛二等奖。
+        </div>
+
+        <!-- 滚动字幕 -->
+        <div class="marquee-box">
+            <marquee width="100%" height="280px" bgcolor="transparent" direction="up" behavior="alternate" scrollamount="6" scrolldelay="120" loop="infinite" onmouseover="this.stop()" onmouseout="this.start()">
+                <p>当班长的日子里，我张天雨把班级打理得井井有条，妥妥的模范班长，这份努力也让我收获了荣誉，闲下来就爱观察班里的小八卦，眯着眼坏笑的样子，透着点小俏皮，可架不住同学都爱围着我转，谁让我这么有魅力呢！</p>
+                <p>能拿到这个奖项，其实我一点都不意外，毕竟我张天雨的脑子可不是白长的，不管是班级管理还是创新思维，我都能拿捏得死死的，偶尔耍点小机灵，反倒让我更与众不同～</p>
+                <p>领奖的时候，我站在台上，心里偷偷乐呵，表面还装得一本正经，那点小得意的小心思藏在眼神里，台下的同学都看呆了，大概是被我的帅气和才华双重暴击了吧！</p>
+                <p>这份奖项只是我众多闪光点中的一个，作为班长，我还有更多的优点等着大家发现，比如我的组织能力、我的台球技术，还有我那让人欲罢不能的有趣气质～</p>
+            </marquee>
+        </div>
+
+        <div class="section-footer">
+            获奖经历 | 实力加持，荣誉加身
+        </div>
+    </div>
+
+    <!-- 实习经历区块 -->
+    <div class="section" id="实习经历">
+        <h3>实习经历</h3>
+        <div class="img-group">
+            <img src="./个人简介_files/2.jpg" title="实习工作照" alt="实习照片" width="200px" height="300px" usemap="#internMap">
+            <img src="./个人简介_files/3.jpg" title="实习休闲照" alt="实习休闲照片" width="200px" height="300px" usemap="#internMap">
+        </div>
+
+        <!-- 图片映射 -->
+        <map name="internMap">
+            <area shape="circle" coords="150,50,50" href="http://www.moe.gov.cn/index.html" target="_blank" alt="教育部链接">
+            <area shape="circle" coords="10,50,10" href="https://www.tsinghua.edu.cn/" target="_blank" alt="清华大学链接">
+        </map>
+
+        <p>2025年7月，在黑河市工程机械设备租赁公司进行为期一个月的暑期实习，主要负责挖掘机基础操作与日常维护工作。在师傅的指导下，我快速掌握了挖掘机的启动、转向、挖掘等基础操作，还学会了机油更换、滤芯清洁等维护技能，具备了一定的实操能力和安全意识。</p>
+        <p>工作之余，我依旧不忘热爱的台球和太极，每天下班要么去台球厅练球，要么去公园打太极，太极的柔缓能放松工作的疲惫，台球的激情能点燃生活的乐趣，我的球技和太极招式都让不少前辈都刮目相看。往球桌前一站，俯身、架杆、瞄准，一气呵成；打太极时，抬手、转身、推掌，行云流水，这双重魅力，谁懂啊！</p>
+        <a href="http://www.moe.gov.cn/index.html" target="_blank" class="func-link">教育部官网</a>
+
+        <!-- 补充信息卡片 -->
+        <div class="info-card">
+            实习时间：2025年7月1日 - 2025年7月31日<br>
+            实习单位：黑河市工程机械设备租赁公司<br>
+            实习收获：掌握挖掘机基础操作与维护技能、培养工业安全意识、提升职场沟通能力。
+        </div>
+
+        <!-- 滚动字幕 -->
+        <div class="marquee-box">
+            <marquee width="100%" height="280px" bgcolor="transparent" direction="up" behavior="alternate" scrollamount="6" scrolldelay="120" loop="infinite" onmouseover="this.stop()" onmouseout="this.start()">
+                <p>要说我张天雨的拿手好戏，那必须是打台球和打太极！球杆在我手里就跟有魔力似的，走位、控球都拿捏得死死的；太极招式更是柔中带刚，每一个动作都透着韵味，偶尔还能秀个高难度杆法和太极招式，围观的人一夸，我这嘴角就忍不住上扬，谁让我这么有天赋呢！</p>
+                <p>实习的日子里，我既能驾驭挖掘机的厚重，也能拿捏台球杆的灵动，还能展现太极的柔缓，一边是踏实的实操能力，一边是潇洒的台球技术，还有儒雅的太极气质，再加上我那点有趣的性格，这样的我，简直太有魅力了！</p>
+                <p>操作挖掘机时我认真严谨，打台球时我潇洒不羁，打太极时我沉稳儒雅，工作和爱好都能做到极致，这大概就是我张天雨的过人之处吧，偶尔眯着眼坏笑的样子，更是让身边的人都觉得我有趣又可靠～</p>
+                <p>实习经历让我收获了实操技能，而台球和太极则让我保持了生活的乐趣，三者结合，让我成为了一个既有能力又有情趣的人，这样的宝藏男孩，可不多见哦～</p>
+            </marquee>
+        </div>
+
+        <div class="section-footer">
+            实习经历 | 实操历练，爱好相伴
+        </div>
+    </div>
+
+    <!-- 情感经历区块 -->
+    <div class="section emotion" id="情感经历">
+        <h3>情感经历</h3>
+        <div class="img-group">
+            <img src="./个人简介_files/1.jpg" title="日常相处照" alt="情感相关照片" width="200px" height="300px" usemap="#emotionMap">
+            <img src="./个人简介_files/3.jpg" title="共同爱好照" alt="一起打台球的照片" width="200px" height="300px" usemap="#emotionMap">
+        </div>
+
+        <!-- 图片映射 -->
+        <map name="emotionMap">
+            <area shape="circle" coords="150,50,50" href="http://www.moe.gov.cn/index.html" target="_blank" alt="教育部链接">
+            <area shape="circle" coords="10,50,10" href="https://www.tsinghua.edu.cn/" target="_blank" alt="清华大学链接">
+        </map>
+
+        <p>作为一个自带风趣属性的班长，我张天雨在情感世界里，既有着少年人的青涩与真诚，也藏着几分让人忍俊不禁的小插曲。2024年9月，步入大连海洋大学后，我在大数据24-2班遇到了让我心动的女生，她是班级里的学习委员，性格温柔又自带一股不服输的韧劲，和我这个“搞笑班长”形成了奇妙的互补。</p>
+        <p>起初我还装得一本正经，借着工作名义和她讨论班级事务，结果每次聊到一半，要么被自己憋不住的玩笑话打破严肃氛围，要么因为她一笑就慌了神，连准备好的话都忘得一干二净。后来我干脆发挥台球爱好者的优势，邀请她去看我打台球，本想秀一波技术帅翻她，结果紧张之下接连打空杆，反倒被她笑得前仰后合，现在想想，那副糗样倒成了我们之间的专属笑点。</p>
+        <p>虽然目前还处在“友达以上，恋人未满”的阶段，但我觉得这种带着小欢喜的相处也格外珍贵。我依旧会在她遇到难题时第一时间帮忙，在她不开心时用我的冷笑话逗她笑，就像守护班级一样，我也想用心守护这份青涩的美好。</p>
+        <a href="https://www.tsinghua.edu.cn/" target="_blank" class="func-link">青春纪念</a>
+
+        <!-- 补充信息卡片 -->
+        <div class="info-card">
+            情感状态：友达以上，恋人未满<br>
+            心动时刻：第一次见她认真讲解习题时的专注模样<br>
+            相处日常：一起讨论班级工作、分享台球技巧、互相督促学习<br>
+            情感信条：喜欢是藏不住的，就像打台球时的心跳，越掩饰越明显！
+        </div>
+
+        <!-- 滚动字幕 -->
+        <div class="marquee-box">
+            <marquee width="100%" height="280px" bgcolor="transparent" direction="up" behavior="alternate" scrollamount="6" scrolldelay="120" loop="infinite" onmouseover="this.stop()" onmouseout="this.start()">
+                <p>说起心动的那个她，我张天雨也会秒变怂包！平时在班里呼风唤雨的班长，一跟她说话就舌头打结，连台球杆都握不稳，这种反差萌，连我自己都觉得又好气又好笑～</p>
+                <p>我曾偷偷在她的课本里夹过一张台球馆的优惠券，想约她一起去打球，结果她看到后笑着说“你先把空杆的毛病改了再说”，那一刻，我感觉自己的脸比台球桌的台布还红！</p>
+                <p>虽然现在还没捅破那层窗户纸，但每次和她一起走在校园里，听她讲着学习上的趣事，我就觉得心里甜滋滋的，比打进一杆绝杀球还开心，这大概就是青春里最美好的小欢喜吧～</p>
+                <p>有次班级活动，我故意把她的座位安排在我旁边，结果全程紧张得不敢转头，直到活动结束，才发现她在我笔记本上画了个歪歪扭扭的台球，旁边写着“加油，别再打空杆啦”，那一刻，我连孩子的名字都想好了！</p>
+                <p>作为班长，我管得住班里的调皮蛋，却管不住自己想她的心，这种感觉虽然有点小烦恼，但更多的是甜甜的欢喜，谁让她是我张天雨心里的“专属球”呢～</p>
+            </marquee>
+        </div>
+
+        <div class="section-footer">
+            情感经历 | 青春青涩，欢喜相伴
+        </div>
+    </div>
+
+    <!-- 游戏经历区块 -->
+    <div class="section game" id="游戏经历">
+        <h3>游戏经历</h3>
+        <div class="img-group">
+            <img src="./个人简介_files/2.jpg" title="游戏开黑照" alt="游戏相关照片" width="200px" height="300px" usemap="#gameMap">
+            <img src="./个人简介_files/3.jpg" title="游戏休闲照" alt="游戏休闲照片" width="200px" height="300px" usemap="#gameMap">
+        </div>
+
+        <!-- 图片映射 -->
+        <map name="gameMap">
+            <area shape="circle" coords="150,50,50" href="http://www.moe.gov.cn/index.html" target="_blank" alt="教育部链接">
+            <area shape="circle" coords="10,50,10" href="https://www.tsinghua.edu.cn/" target="_blank" alt="清华大学链接">
+        </map>
+
+        <p>作为一名“网瘾少年”，我张天雨的游戏生涯主打一个“菜但爱玩，全靠队友带”。从高中开始接触CSGO，到大学沉迷瓦罗兰特（打瓦），再到王者荣耀里死磕孙悟空，我的游戏水平始终稳定在“拖后腿”梯队，却凭借着一腔热血和厚脸皮，成为了同学开黑时的“快乐源泉”。</p>
+        <p>玩瓦罗兰特时，我总爱选捷风、芮娜这些帅气的决斗者，结果每次都是第一个冲出去送人头，被队友调侃为“人形移动补给包”；打CSGO时，我的狙击枪永远打不到人，反而经常误杀队友，被冠以“团队内鬼”的称号；至于王者荣耀的孙悟空，我总觉得自己是“齐天大圣下凡”，结果每次团战都空大，蹲草还被野怪打死，活生生把美猴王玩成了“弼马温”。</p>
+        <p>即便如此，我依旧是宿舍开黑的常客——毕竟虽然技术菜，但我嘴甜啊！队友Carry时我彩虹屁吹到飞起，队友翻车时我比谁都先道歉，靠着这“社交牛逼症”，硬是让同学们心甘情愿带我上分。偶尔运气好拿个五杀，能让我吹上半个月，那得意的样子，连我自己都觉得欠揍。</p>
+        <a href="https://www.tsinghua.edu.cn/" target="_blank" class="func-link">游戏纪念</a>
+
+        <!-- 补充信息卡片 -->
+        <div class="info-card">
+            游戏喜好：<br>
+            瓦罗兰特（打瓦）：偏爱决斗者角色，胜率稳定在40%以下<br>
+            CSGO：主玩狙位，爆头率感人，擅长“白给”<br>
+            王者荣耀：专精孙悟空，外号“空大猴”，常年混迹钻石局<br>
+            游戏格言：技术不够，嗓门来凑；只要队友带得好，我能躺到王者老！
+        </div>
+
+        <!-- 滚动字幕 -->
+        <div class="marquee-box">
+            <marquee width="100%" height="280px" bgcolor="transparent" direction="up" behavior="alternate" scrollamount="6" scrolldelay="120" loop="infinite" onmouseover="this.stop()" onmouseout="this.start()">
+                <p>玩瓦罗兰特时，我张天雨信心满满冲在前，结果对面一枪就把我秒了，队友在语音里笑到失声，我还嘴硬说“这是战术性撤退”，那副嘴硬的样子，连我自己都想笑～</p>
+                <p>打CSGO时，我拿着大狙架着爆头线，结果敌人从旁边绕后把我刀了，我当场在语音里哀嚎，队友冷冷一句“你架的是空气吧”，瞬间让我无地自容～</p>
+                <p>王者荣耀玩孙悟空，我蹲草等了半天，结果刚按大招就被对面闪现躲开，还被辅助控到死，赛后队友问我“你那大招是给对面拜年吗？”，我只能尴尬地挠头傻笑～</p>
+                <p>虽然我游戏打得菜，但每次开黑少了我都不行，毕竟我是团队的“气氛担当”，输了比赛没关系，只要我笑得够大声，尴尬的就是别人～</p>
+                <p>有次同学带我打王者荣耀排位，我终于拿了个四杀，结果最后一个人头被队友抢了，我当场在宿舍跳脚，队友笑着说“给你留个四杀已经够给你面子了”，那一刻，我觉得自己的游戏生涯达到了巅峰～</p>
+            </marquee>
+        </div>
+
+        <div class="section-footer">
+            游戏经历 | 菜但爱玩，快乐至上
+        </div>
+    </div>
+
+    <!-- 返回顶部 -->
+    <a href="http://127.0.0.1:5500/1.html#" class="back-to-top">返回顶部</a>
+
+    <script>
+        // 加载动画
+        window.addEventListener('load', function() {
+            const loader = document.getElementById('loader');
+            setTimeout(() => {
+                loader.style.opacity = '0';
+                setTimeout(() => {
+                    loader.style.display = 'none';
+                }, 500);
+            }, 800);
+        });
+
+        // 暗黑模式切换
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = document.getElementById('themeIcon');
+        const html = document.documentElement;
+
+        // 检测本地存储的主题
+        if (localStorage.getItem('theme') === 'dark' || 
+            (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            html.setAttribute('data-theme', 'dark');
+            themeIcon.classList.remove('fa-moon');
+            themeIcon.classList.add('fa-sun');
+        }
+
+        // 切换主题
+        themeToggle.addEventListener('click', function() {
+            if (html.getAttribute('data-theme') === 'dark') {
+                html.setAttribute('data-theme', 'light');
+                themeIcon.classList.remove('fa-sun');
+                themeIcon.classList.add('fa-moon');
+                localStorage.setItem('theme', 'light');
+            } else {
+                html.setAttribute('data-theme', 'dark');
+                themeIcon.classList.remove('fa-moon');
+                themeIcon.classList.add('fa-sun');
+                localStorage.setItem('theme', 'dark');
+            }
+        });
+
+        // 图片懒加载（简单实现）
+        document.addEventListener('DOMContentLoaded', function() {
+            const images = document.querySelectorAll('img');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const img = entry.target;
+                        img.src = img.src; // 触发加载
+                        observer.unobserve(img);
+                    }
+                });
+            });
+
+            images.forEach(img => {
+                observer.observe(img);
+            });
+        });
+    </script>
+<!-- Code injected by live-server -->
+<script>
+	// <![CDATA[  <-- For SVG support
+	if ('WebSocket' in window) {
+		(function () {
+			function refreshCSS() {
+				var sheets = [].slice.call(document.getElementsByTagName("link"));
+				var head = document.getElementsByTagName("head")[0];
+				for (var i = 0; i < sheets.length; ++i) {
+					var elem = sheets[i];
+					var parent = elem.parentElement || head;
+					parent.removeChild(elem);
+					var rel = elem.rel;
+					if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
+						var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
+						elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
+					}
+					parent.appendChild(elem);
+				}
+			}
+			var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
+			var address = protocol + window.location.host + window.location.pathname + '/ws';
+			var socket = new WebSocket(address);
+			socket.onmessage = function (msg) {
+				if (msg.data == 'reload') window.location.reload();
+				else if (msg.data == 'refreshcss') refreshCSS();
+			};
+			if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
+				console.log('Live reload enabled.');
+				sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
+			}
+		})();
+	}
+	else {
+		console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
+	}
+	// ]]>
+</script>
+
+</body></html>
